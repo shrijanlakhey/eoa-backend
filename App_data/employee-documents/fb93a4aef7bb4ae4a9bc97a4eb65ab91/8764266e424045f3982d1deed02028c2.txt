@@ -1,0 +1,1185 @@
+systemctl list-jobs
+
+No jobs running.
+
+┏[kenkane]
+
+┖[~]
+
+   systemctl list-units --failed
+
+  UNIT LOAD ACTIVE SUB DESCRIPTION
+
+
+
+0 loaded units listed.
+
+┏[kenkane]
+
+┖[~]
+
+   findmnt --verify
+
+/
+
+   [W] cannot detect on-disk filesystem type (Permission denied)
+
+/boot
+
+   [W] cannot detect on-disk filesystem type (Permission denied)
+
+/boot/efi
+
+   [W] cannot detect on-disk filesystem type (Permission denied)
+
+/home
+
+   [W] cannot detect on-disk filesystem type (Permission denied)
+
+
+
+0 parse errors, 0 errors, 4 warnings
+
+┏[kenkane]
+
+┖[~]
+
+   cat /etc/fstab
+
+
+
+#
+
+# /etc/fstab
+
+# Created by anaconda on Sat Dec  6 10:07:37 2025
+
+#
+
+# Accessible filesystems, by reference, are maintained under '/dev/disk/'.
+
+# See man pages fstab(5), findfs(8), mount(8) and/or blkid(8) for more info.
+
+#
+
+# After editing this file, run 'systemctl daemon-reload' to update systemd
+
+# units generated from this file.
+
+#
+
+UUID=ab68ca4c-8ec3-4e3f-adb6-e1ef0367282c / btrfs subvol=root,compress=zstd:1 0 0
+
+UUID=53e6bfc6-9605-4b6c-b39f-bf66ff2b7c55 /boot ext4 defaults 1 2
+
+UUID=F2C9-B36D /boot/efi vfat umask=0077,shortname=winnt 0 2
+
+UUID=ab68ca4c-8ec3-4e3f-adb6-e1ef0367282c /home btrfs subvol=home,compress=zstd:1 0 0
+
+┏[kenkane]
+
+┖[~]
+
+   lsblk -o NAME,PATH,FSTYPE,LABEL,UUID,PARTUUID,MOUNTPOINTS
+
+NAME   PATH       FSTYPE LABEL  UUID                                 PARTUUID                             MOUNTPOINTS
+
+sda    /dev/sda                                                                                           
+
+├─sda1 /dev/sda1  vfat          F2C9-B36D                            e2ab3475-fda7-4b66-80d3-722f92b19e5a /boot/efi
+
+├─sda2 /dev/sda2  ext4          53e6bfc6-9605-4b6c-b39f-bf66ff2b7c55 de557482-f173-43bf-a086-7cc2d97f3b58 /boot
+
+└─sda3 /dev/sda3  btrfs  fedora ab68ca4c-8ec3-4e3f-adb6-e1ef0367282c 0b9fbbe0-1c82-4c8d-b2e7-297d4edd2c04 /home
+
+                                                                                                          /
+
+sdb    /dev/sdb                                                                                           
+
+├─sdb1 /dev/sdb1                                                     82054cc3-fdb4-4470-bdbd-827d7e2de2d7 
+
+├─sdb2 /dev/sdb2  ntfs          4060B71D60B7191C                     d173fdd6-6b15-4337-bf31-0635cc7b31b3 /run/media/kenkane/4060B71D60B7191C
+
+└─sdb3 /dev/sdb3  ntfs          6150E9C9740FF6A5                     7184dc6c-eb4e-4416-b0f9-d63c667811b0 /run/media/kenkane/6150E9C9740FF6A5
+
+zram0  /dev/zram0 swap   zram0  a3be3297-cbc3-4624-8233-1d434ecda1ed                                      [SWAP]
+
+┏[kenkane]
+
+┖[~]
+
+   sudo journalctl -b -o short-monotonic | grep -E "sda|sdb|fuse|timeout|Timed out|Job.*running|Dependency failed"
+
+[sudo] password for kenkane: 
+
+[    1.649315] fedora kernel: sd 0:0:0:0: [sda] 1000215216 512-byte logical blocks: (512 GB/477 GiB)
+
+[    1.649666] fedora kernel: sd 0:0:0:0: [sda] Write Protect is off
+
+[    1.650056] fedora kernel: sd 0:0:0:0: [sda] Mode Sense: 00 3a 00 00
+
+[    1.650424] fedora kernel: sd 0:0:0:0: [sda] Write cache: enabled, read cache: enabled, doesn't support DPO or FUA
+
+[    1.650767] fedora kernel: sd 0:0:0:0: [sda] Preferred minimum I/O size 512 bytes
+
+[    1.652343] fedora kernel: sd 1:0:0:0: [sdb] 976773168 512-byte logical blocks: (500 GB/466 GiB)
+
+[    1.652684] fedora kernel: sd 1:0:0:0: [sdb] 4096-byte physical blocks
+
+[    1.653058] fedora kernel: sd 1:0:0:0: [sdb] Write Protect is off
+
+[    1.653448] fedora kernel: sd 1:0:0:0: [sdb] Mode Sense: 00 3a 00 00
+
+[    1.653788] fedora kernel: sd 1:0:0:0: [sdb] Write cache: enabled, read cache: enabled, doesn't support DPO or FUA
+
+[    1.654175] fedora kernel: sd 1:0:0:0: [sdb] Preferred minimum I/O size 4096 bytes
+
+[    1.654543] fedora kernel:  sda: sda1 sda2 sda3
+
+[    1.654882] fedora kernel: sd 0:0:0:0: [sda] Attached SCSI disk
+
+[    1.656212] fedora kernel:  sdb: sdb1 sdb2 sdb3
+
+[    1.656636] fedora kernel: sd 1:0:0:0: [sdb] Attached SCSI disk
+
+[    1.663178] fedora kernel: fuse: init (API version 7.45)
+
+[    1.610959] fedora systemd-modules-load[205]: Inserted module 'fuse'
+
+[   46.660568] fedora systemd[1]: Timed out waiting for device dev-tpm0.device - /dev/tpm0.
+
+[   46.660874] fedora systemd[1]: dev-tpm0.device: Job dev-tpm0.device/start failed with result 'timeout'.
+
+[   46.661127] fedora systemd[1]: Timed out waiting for device dev-tpmrm0.device - /dev/tpmrm0.
+
+[   46.661360] fedora systemd[1]: dev-tpmrm0.device: Job dev-tpmrm0.device/start failed with result 'timeout'.
+
+[   46.755039] fedora kernel: BTRFS: device label fedora devid 1 transid 193581 /dev/sda3 (8:3) scanned by mount (630)
+
+[   46.755168] fedora kernel: BTRFS info (device sda3): first mount of filesystem ab68ca4c-8ec3-4e3f-adb6-e1ef0367282c
+
+[   46.755212] fedora kernel: BTRFS info (device sda3): using crc32c checksum algorithm
+
+[   46.863038] fedora kernel: BTRFS info (device sda3): enabling ssd optimizations
+
+[   46.863119] fedora kernel: BTRFS info (device sda3): turning on async discard
+
+[   46.863148] fedora kernel: BTRFS info (device sda3): enabling free space tree
+
+[   49.417268] fedora systemd[1]: modprobe@fuse.service - Load Kernel Module fuse skipped, unmet condition check ConditionKernelModuleLoaded=!fuse
+
+[   49.417303] fedora systemd[1]: Mounting sys-fs-fuse-connections.mount - FUSE Control File System...
+
+[   49.417723] fedora kernel: BTRFS info (device sda3 state M): use zstd compression, level 1
+
+[   49.417917] fedora systemd[1]: Mounted sys-fs-fuse-connections.mount - FUSE Control File System.
+
+[   50.464667] fedora systemd[1]: modprobe@fuse.service - Load Kernel Module fuse skipped, unmet condition check ConditionKernelModuleLoaded=!fuse
+
+[   50.921030] fedora systemd-fsck[853]: /dev/sda2: clean, 45/131072 files, 332112/524288 blocks
+
+[   50.971024] fedora kernel: EXT4-fs (sda2): mounted filesystem 53e6bfc6-9605-4b6c-b39f-bf66ff2b7c55 r/w with ordered data mode. Quota mode: none.
+
+[   50.972607] fedora systemd-fsck[860]: /dev/sda1: 28 files, 23777/153290 clusters
+
+[   94.410336] fedora systemd[1]: Timed out waiting for device dev-tpm0.device - /dev/tpm0.
+
+[   94.410815] fedora systemd[1]: dev-tpm0.device: Job dev-tpm0.device/start failed with result 'timeout'.
+
+[   94.411181] fedora systemd[1]: Timed out waiting for device dev-tpmrm0.device - /dev/tpmrm0.
+
+[   94.411503] fedora systemd[1]: dev-tpmrm0.device: Job dev-tpmrm0.device/start failed with result 'timeout'.
+
+[   94.950876] fedora NetworkManager[992]: <info>  [1784221834.0810] Read config: /etc/NetworkManager/NetworkManager.conf, /usr/lib/NetworkManager/conf.d/{20-connectivity-fedora.conf,22-wifi-mac-addr.conf,99-nvme-nbft-no-ignore-carrier.conf}, /run/NetworkManager/conf.d/15-carrier-timeout.conf
+
+[   94.964672] fedora smartd[1012]: Device: /dev/sda, type changed from 'scsi' to 'sat'
+
+[   94.964757] fedora smartd[1012]: Device: /dev/sda [SAT], opened
+
+[   94.965802] fedora smartd[1012]: Device: /dev/sda [SAT], Geonix Gold 512GB, S/N:YS20221223122601, WWN:0-000000-000000000, FW:HPS2227N, 512 GB
+
+[   94.995097] fedora smartd[1012]: Device: /dev/sda [SAT], not found in smartd database 7.5/6028.
+
+[   94.997020] fedora smartd[1012]: Device: /dev/sda [SAT], is SMART capable. Adding to "monitor" list.
+
+[   95.002819] fedora smartd[1012]: Device: /dev/sdb, type changed from 'scsi' to 'sat'
+
+[   95.002912] fedora smartd[1012]: Device: /dev/sdb [SAT], opened
+
+[   95.010580] fedora smartd[1012]: Device: /dev/sdb [SAT], ST500LT012-1DG142, S/N:W3PM3RB1, WWN:5-000c50-08baf2846, FW:0002LVM1, 500 GB
+
+[   95.029074] fedora smartd[1012]: Device: /dev/sdb [SAT], found in smartd database 7.5/6028: Seagate Laptop HDD
+
+[   95.566406] fedora smartd[1012]: Device: /dev/sdb [SAT], is SMART capable. Adding to "monitor" list.
+
+[  100.787834] fedora NetworkManager[992]: <info>  [1784221839.9179] dhcp4 (wlp3s0): activation: beginning transaction (timeout in 45 seconds)
+
+[  157.024171] 2400-1a00-4b2d.ip6.wlink.com.np malcontent-timerd[2067]: Exiting due to reaching inactivity timeout
+
+[  166.039667] 2400-1a00-4b2d.ip6.wlink.com.np realmd[1795]: quitting realmd service after timeout
+
+[  172.354824] 2400-1a00-4b2d.ip6.wlink.com.np ntfs-3g[5090]: Mounted /dev/sdb2 (Read-Write, label "", NTFS 3.1)
+
+[  172.354841] 2400-1a00-4b2d.ip6.wlink.com.np ntfs-3g[5090]: Mount options: uhelper=udisks2,nodev,nosuid,allow_other,nonempty,relatime,rw,default_permissions,fsname=/dev/sdb2,blkdev,blksize=4096
+
+[  172.396777] 2400-1a00-4b2d.ip6.wlink.com.np nfsrahead[5093]: skipping non-NFS device 8:18-fuseblk
+
+[  174.496157] 2400-1a00-4b2d.ip6.wlink.com.np ntfs-3g[5105]: Mounted /dev/sdb3 (Read-Write, label "", NTFS 3.1)
+
+[  174.496171] 2400-1a00-4b2d.ip6.wlink.com.np ntfs-3g[5105]: Mount options: uhelper=udisks2,nodev,nosuid,allow_other,nonempty,relatime,rw,default_permissions,fsname=/dev/sdb3,blkdev,blksize=4096
+
+[  174.509916] 2400-1a00-4b2d.ip6.wlink.com.np nfsrahead[5106]: skipping non-NFS device 8:19-fuseblk
+
+[  194.001560] 2400-1a00-4b2d.ip6.wlink.com.np kitty[5388]: [0.609] [glfw error 65544]: Notify: Failed to get server capabilities error: org.freedesktop.DBus.Error.NoReply: Did not receive a reply. Possible causes include: the remote application did not send a reply, the message bus security policy blocked the reply, the reply timeout expired, or the network connection was broken.
+
+┏[kenkane]
+
+┖[~]
+
+   sudo journalctl -b -p warning..err
+
+Jul 17 04:39:00 fedora kernel: x86/cpu: SGX disabled or unsupported by BIOS.
+
+Jul 17 04:39:00 fedora kernel: MDS CPU bug present and SMT on, data leak possible. See https://www.kernel.org/doc/html/latest/admin-guide/hw-vul>
+
+Jul 17 04:39:00 fedora kernel: MMIO Stale Data CPU bug present and SMT on, data leak possible. See https://www.kernel.org/doc/html/latest/admin->
+
+Jul 17 04:39:00 fedora kernel: VMSCAPE: SMT on, STIBP is required for full protection. See https://www.kernel.org/doc/html/latest/admin-guide/hw>
+
+Jul 17 04:39:00 fedora kernel: virt/tdx: TDX not supported by the host platform
+
+Jul 17 04:39:00 fedora kernel: ACPI BIOS Error (bug): Failure creating named object [\_PR.CPU0._PPC], AE_ALREADY_EXISTS (20251212/dswload2-326)
+
+Jul 17 04:39:00 fedora kernel: ACPI Error: AE_ALREADY_EXISTS, During name lookup/catalog (20251212/psobject-220)
+
+Jul 17 04:39:00 fedora kernel: ACPI BIOS Error (bug): Failure creating named object [\_PR.CPU0._PCT], AE_ALREADY_EXISTS (20251212/dswload2-326)
+
+Jul 17 04:39:00 fedora kernel: ACPI Error: AE_ALREADY_EXISTS, During name lookup/catalog (20251212/psobject-220)
+
+Jul 17 04:39:00 fedora kernel: ACPI BIOS Error (bug): Failure creating named object [\_PR.CPU0._PSS], AE_ALREADY_EXISTS (20251212/dswload2-326)
+
+Jul 17 04:39:00 fedora kernel: ACPI Error: AE_ALREADY_EXISTS, During name lookup/catalog (20251212/psobject-220)
+
+Jul 17 04:39:00 fedora kernel: ACPI BIOS Error (bug): Failure creating named object [\_PR.CPU0.LPSS], AE_ALREADY_EXISTS (20251212/dswload2-326)
+
+Jul 17 04:39:00 fedora kernel: ACPI Error: AE_ALREADY_EXISTS, During name lookup/catalog (20251212/psobject-220)
+
+Jul 17 04:39:00 fedora kernel: ACPI BIOS Error (bug): Failure creating named object [\_PR.CPU0.TPSS], AE_ALREADY_EXISTS (20251212/dswload2-326)
+
+Jul 17 04:39:00 fedora kernel: ACPI Error: AE_ALREADY_EXISTS, During name lookup/catalog (20251212/psobject-220)
+
+Jul 17 04:39:00 fedora kernel: ACPI BIOS Error (bug): Failure creating named object [\_PR.CPU0.PSDF], AE_ALREADY_EXISTS (20251212/dswload2-326)
+
+Jul 17 04:39:00 fedora kernel: ACPI Error: AE_ALREADY_EXISTS, During name lookup/catalog (20251212/psobject-220)
+
+Jul 17 04:39:00 fedora kernel: ACPI BIOS Error (bug): Failure creating named object [\_PR.CPU0._PSD], AE_ALREADY_EXISTS (20251212/dswload2-326)
+
+Jul 17 04:39:00 fedora kernel: ACPI Error: AE_ALREADY_EXISTS, During name lookup/catalog (20251212/psobject-220)
+
+Jul 17 04:39:00 fedora kernel: ACPI BIOS Error (bug): Failure creating named object [\_PR.CPU0.HPSD], AE_ALREADY_EXISTS (20251212/dswload2-326)
+
+Jul 17 04:39:00 fedora kernel: ACPI Error: AE_ALREADY_EXISTS, During name lookup/catalog (20251212/psobject-220)
+
+Jul 17 04:39:00 fedora kernel: ACPI BIOS Error (bug): Failure creating named object [\_PR.CPU0.SPSD], AE_ALREADY_EXISTS (20251212/dswload2-326)
+
+Jul 17 04:39:00 fedora kernel: ACPI Error: AE_ALREADY_EXISTS, During name lookup/catalog (20251212/psobject-220)
+
+Jul 17 04:39:00 fedora kernel: platform MSFT0101:00: failed to claim resource 1: [mem 0xfed40000-0xfed40fff]
+
+Jul 17 04:39:00 fedora kernel: acpi MSFT0101:00: platform device creation failed: -16
+
+Jul 17 04:39:00 fedora kernel: ENERGY_PERF_BIAS: Set to 'normal', was 'performance'
+
+Jul 17 04:39:00 fedora systemd-modules-load[205]: Failed to find module 'v4l2loopback'
+
+Jul 17 04:39:01 fedora rpc.idmapd[439]: Setting log level to 0
+
+Jul 17 04:39:01 fedora rpc.idmapd[439]: libnfsidmap: Unable to determine the NFSv4 domain; Using 'localdomain' as the NFSv4 domain which means U>
+
+Jul 17 04:39:02 fedora kernel: r8169 0000:02:00.0: can't disable ASPM; OS doesn't have ASPM control
+
+Jul 17 04:39:45 fedora systemd[1]: dev-tpm0.device: Job dev-tpm0.device/start timed out.
+
+Jul 17 04:39:45 fedora systemd[1]: Timed out waiting for device dev-tpm0.device - /dev/tpm0.
+
+Jul 17 04:39:45 fedora systemd[1]: dev-tpmrm0.device: Job dev-tpmrm0.device/start timed out.
+
+Jul 17 04:39:45 fedora systemd[1]: Timed out waiting for device dev-tpmrm0.device - /dev/tpmrm0.
+
+Jul 17 04:39:46 fedora rpc.idmapd[439]: exiting on signal 15
+
+Jul 16 22:54:48 fedora kernel: v4l2loopback: loading out-of-tree module taints kernel.
+
+Jul 16 22:54:49 fedora systemd-udevd[787]: /usr/lib/udev/rules.d/75-davincipanel.rules:2 Failed to resolve group 'resolve', ignoring: Unknown gr>
+
+Jul 16 22:54:51 fedora kernel: at24 7-0050: supply vcc not found, using dummy regulator
+
+Jul 16 22:54:51 fedora kernel: at24 7-0052: supply vcc not found, using dummy regulator
+
+Jul 16 22:55:33 fedora systemd[1]: dev-tpm0.device: Job dev-tpm0.device/start timed out.
+
+Jul 16 22:55:33 fedora systemd[1]: Timed out waiting for device dev-tpm0.device - /dev/tpm0.
+
+Jul 16 22:55:33 fedora systemd[1]: dev-tpmrm0.device: Job dev-tpmrm0.device/start timed out.
+
+Jul 16 22:55:33 fedora systemd[1]: Timed out waiting for device dev-tpmrm0.device - /dev/tpmrm0.
+
+Jul 16 22:55:33 fedora irqbalance[994]: thermal: failed to receive messages.
+
+Jul 16 22:55:33 fedora irqbalance[994]: Failed to initialize thermal events.
+
+Jul 16 22:55:34 fedora systemd-logind[1070]: /boot/loader/entries/7c179cae594047adb84ca233d52c7e3f-7.1.3-101.fc43.x86_64.conf:6: Unknown line 'g>
+
+Jul 16 22:55:34 fedora systemd-logind[1070]: /boot/loader/entries/7c179cae594047adb84ca233d52c7e3f-7.1.3-101.fc43.x86_64.conf:7: Unknown line 'g>
+
+Jul 16 22:55:34 fedora systemd-logind[1070]: /boot/loader/entries/7c179cae594047adb84ca233d52c7e3f-7.1.3-101.fc43.x86_64.conf:8: Unknown line 'g>
+
+Jul 16 22:55:34 fedora systemd-logind[1070]: /boot/loader/entries/7c179cae594047adb84ca233d52c7e3f-7.1.3-100.fc43.x86_64.conf:6: Unknown line 'g>
+
+Jul 16 22:55:34 fedora systemd-logind[1070]: /boot/loader/entries/7c179cae594047adb84ca233d52c7e3f-7.1.3-100.fc43.x86_64.conf:7: Unknown line 'g>
+
+Jul 16 22:55:34 fedora systemd-logind[1070]: /boot/loader/entries/7c179cae594047adb84ca233d52c7e3f-7.1.3-100.fc43.x86_64.conf:8: Unknown line 'g>
+
+Jul 16 22:55:34 fedora systemd-logind[1070]: /boot/loader/entries/7c179cae594047adb84ca233d52c7e3f-7.1.3-201.fc44.x86_64.conf:6: Unknown line 'g>
+
+Jul 16 22:55:34 fedora systemd-logind[1070]: /boot/loader/entries/7c179cae594047adb84ca233d52c7e3f-7.1.3-201.fc44.x86_64.conf:7: Unknown line 'g>
+
+Jul 16 22:55:34 fedora systemd-logind[1070]: /boot/loader/entries/7c179cae594047adb84ca233d52c7e3f-7.1.3-201.fc44.x86_64.conf:8: Unknown line 'g>
+
+Jul 16 22:55:34 fedora systemd-logind[1070]: /boot/loader/entries/7c179cae594047adb84ca233d52c7e3f-0-rescue.conf:6: Unknown line 'grub_users', i>
+
+Jul 16 22:55:34 fedora systemd-logind[1070]: /boot/loader/entries/7c179cae594047adb84ca233d52c7e3f-0-rescue.conf:7: Unknown line 'grub_arg', ign>
+
+Jul 16 22:55:34 fedora systemd-logind[1070]: /boot/loader/entries/7c179cae594047adb84ca233d52c7e3f-0-rescue.conf:8: Unknown line 'grub_class', i>
+
+Jul 16 22:55:35 fedora systemd[1]: iscsi.service: Unit cannot be reloaded because it is inactive.
+
+Jul 16 22:55:35 fedora (atd)[1225]: atd.service: Referenced but unset environment variable evaluates to an empty string: OPTS
+
+Jul 16 22:55:36 fedora NetworkManager[992]: <warn>  [1784221836.0166] device (p2p-dev-wlp3s0): error setting IPv4 forwarding to '0': Resource te>
+
+Jul 16 22:55:36 fedora dbus-broker-launch[978]: Activation request for 'org.freedesktop.home1' failed: The systemd unit 'dbus-org.freedesktop.ho>
+
+Jul 16 22:55:37 fedora systemd-logind[1070]: /boot/loader/entries/7c179cae594047adb84ca233d52c7e3f-7.1.3-101.fc43.x86_64.conf:6: Unknown line 'g>
+
+Jul 16 22:55:37 fedora systemd-logind[1070]: /boot/loader/entries/7c179cae594047adb84ca233d52c7e3f-7.1.3-101.fc43.x86_64.conf:7: Unknown line 'g>
+
+Jul 16 22:55:37 fedora systemd-logind[1070]: /boot/loader/entries/7c179cae594047adb84ca233d52c7e3f-7.1.3-101.fc43.x86_64.conf:8: Unknown line 'g>
+
+Jul 16 22:55:37 fedora systemd-logind[1070]: /boot/loader/entries/7c179cae594047adb84ca233d52c7e3f-7.1.3-100.fc43.x86_64.conf:6: Unknown line 'g>
+
+Jul 16 22:55:37 fedora systemd-logind[1070]: /boot/loader/entries/7c179cae594047adb84ca233d52c7e3f-7.1.3-100.fc43.x86_64.conf:7: Unknown line 'g>
+
+Jul 16 22:55:37 fedora systemd-logind[1070]: /boot/loader/entries/7c179cae594047adb84ca233d52c7e3f-7.1.3-100.fc43.x86_64.conf:8: Unknown line 'g>
+
+Jul 16 22:55:37 fedora systemd-logind[1070]: /boot/loader/entries/7c179cae594047adb84ca233d52c7e3f-7.1.3-201.fc44.x86_64.conf:6: Unknown line 'g>
+
+Jul 16 22:55:37 fedora systemd-logind[1070]: /boot/loader/entries/7c179cae594047adb84ca233d52c7e3f-7.1.3-201.fc44.x86_64.conf:7: Unknown line 'g>
+
+Jul 16 22:55:37 fedora systemd-logind[1070]: /boot/loader/entries/7c179cae594047adb84ca233d52c7e3f-7.1.3-201.fc44.x86_64.conf:8: Unknown line 'g>
+
+Jul 16 22:55:37 fedora systemd-logind[1070]: /boot/loader/entries/7c179cae594047adb84ca233d52c7e3f-0-rescue.conf:6: Unknown line 'grub_users', i>
+
+Jul 16 22:55:37 fedora systemd-logind[1070]: /boot/loader/entries/7c179cae594047adb84ca233d52c7e3f-0-rescue.conf:7: Unknown line 'grub_arg', ign>
+
+Jul 16 22:55:37 fedora systemd-logind[1070]: /boot/loader/entries/7c179cae594047adb84ca233d52c7e3f-0-rescue.conf:8: Unknown line 'grub_class', i>
+
+Jul 16 22:55:38 fedora systemd-logind[1070]: /boot/loader/entries/7c179cae594047adb84ca233d52c7e3f-7.1.3-101.fc43.x86_64.conf:6: Unknown line 'g>
+
+Jul 16 22:55:38 fedora systemd-logind[1070]: /boot/loader/entries/7c179cae594047adb84ca233d52c7e3f-7.1.3-101.fc43.x86_64.conf:7: Unknown line 'g>
+
+Jul 16 22:55:38 fedora systemd-logind[1070]: /boot/loader/entries/7c179cae594047adb84ca233d52c7e3f-7.1.3-101.fc43.x86_64.conf:8: Unknown line 'g>
+
+Jul 16 22:55:38 fedora systemd-logind[1070]: /boot/loader/entries/7c179cae594047adb84ca233d52c7e3f-7.1.3-100.fc43.x86_64.conf:6: Unknown line 'g>
+
+Jul 16 22:55:38 fedora systemd-logind[1070]: /boot/loader/entries/7c179cae594047adb84ca233d52c7e3f-7.1.3-100.fc43.x86_64.conf:7: Unknown line 'g>
+
+Jul 16 22:55:38 fedora systemd-logind[1070]: /boot/loader/entries/7c179cae594047adb84ca233d52c7e3f-7.1.3-100.fc43.x86_64.conf:8: Unknown line 'g>
+
+Jul 16 22:55:38 fedora systemd-logind[1070]: /boot/loader/entries/7c179cae594047adb84ca233d52c7e3f-7.1.3-201.fc44.x86_64.conf:6: Unknown line 'g>
+
+Jul 16 22:55:38 fedora systemd-logind[1070]: /boot/loader/entries/7c179cae594047adb84ca233d52c7e3f-7.1.3-201.fc44.x86_64.conf:7: Unknown line 'g>
+
+Jul 16 22:55:38 fedora systemd-logind[1070]: /boot/loader/entries/7c179cae594047adb84ca233d52c7e3f-7.1.3-201.fc44.x86_64.conf:8: Unknown line 'g>
+
+Jul 16 22:55:38 fedora systemd-logind[1070]: /boot/loader/entries/7c179cae594047adb84ca233d52c7e3f-0-rescue.conf:6: Unknown line 'grub_users', i>
+
+Jul 16 22:55:38 fedora systemd-logind[1070]: /boot/loader/entries/7c179cae594047adb84ca233d52c7e3f-0-rescue.conf:7: Unknown line 'grub_arg', ign>
+
+Jul 16 22:55:38 fedora systemd-logind[1070]: /boot/loader/entries/7c179cae594047adb84ca233d52c7e3f-0-rescue.conf:8: Unknown line 'grub_class', i>
+
+Jul 16 22:55:40 fedora systemd[1]: iscsi.service: Unit cannot be reloaded because it is inactive.
+
+Jul 16 22:55:42 fedora systemd-logind[1070]: /boot/loader/entries/7c179cae594047adb84ca233d52c7e3f-7.1.3-101.fc43.x86_64.conf:6: Unknown line 'g>
+
+Jul 16 22:55:42 fedora systemd-logind[1070]: /boot/loader/entries/7c179cae594047adb84ca233d52c7e3f-7.1.3-101.fc43.x86_64.conf:7: Unknown line 'g>
+
+Jul 16 22:55:42 fedora systemd-logind[1070]: /boot/loader/entries/7c179cae594047adb84ca233d52c7e3f-7.1.3-101.fc43.x86_64.conf:8: Unknown line 'g>
+
+Jul 16 22:55:42 fedora systemd-logind[1070]: /boot/loader/entries/7c179cae594047adb84ca233d52c7e3f-7.1.3-100.fc43.x86_64.conf:6: Unknown line 'g>
+
+Jul 16 22:55:42 fedora systemd-logind[1070]: /boot/loader/entries/7c179cae594047adb84ca233d52c7e3f-7.1.3-100.fc43.x86_64.conf:7: Unknown line 'g>
+
+Jul 16 22:55:42 fedora systemd-logind[1070]: /boot/loader/entries/7c179cae594047adb84ca233d52c7e3f-7.1.3-100.fc43.x86_64.conf:8: Unknown line 'g>
+
+Jul 16 22:55:42 fedora systemd-logind[1070]: /boot/loader/entries/7c179cae594047adb84ca233d52c7e3f-7.1.3-201.fc44.x86_64.conf:6: Unknown line 'g>
+
+Jul 16 22:55:42 fedora systemd-logind[1070]: /boot/loader/entries/7c179cae594047adb84ca233d52c7e3f-7.1.3-201.fc44.x86_64.conf:7: Unknown line 'g>
+
+Jul 16 22:55:42 fedora systemd-logind[1070]: /boot/loader/entries/7c179cae594047adb84ca233d52c7e3f-7.1.3-201.fc44.x86_64.conf:8: Unknown line 'g>
+
+Jul 16 22:55:42 fedora systemd-logind[1070]: /boot/loader/entries/7c179cae594047adb84ca233d52c7e3f-0-rescue.conf:6: Unknown line 'grub_users', i>
+
+Jul 16 22:55:42 fedora systemd-logind[1070]: /boot/loader/entries/7c179cae594047adb84ca233d52c7e3f-0-rescue.conf:7: Unknown line 'grub_arg', ign>
+
+Jul 16 22:55:42 fedora systemd-logind[1070]: /boot/loader/entries/7c179cae594047adb84ca233d52c7e3f-0-rescue.conf:8: Unknown line 'grub_class', i>
+
+Jul 16 22:55:43 fedora systemd-logind[1070]: /boot/loader/entries/7c179cae594047adb84ca233d52c7e3f-7.1.3-101.fc43.x86_64.conf:6: Unknown line 'g>
+
+Jul 16 22:55:43 fedora systemd-logind[1070]: /boot/loader/entries/7c179cae594047adb84ca233d52c7e3f-7.1.3-101.fc43.x86_64.conf:7: Unknown line 'g>
+
+Jul 16 22:55:43 fedora systemd-logind[1070]: /boot/loader/entries/7c179cae594047adb84ca233d52c7e3f-7.1.3-101.fc43.x86_64.conf:8: Unknown line 'g>
+
+Jul 16 22:55:43 fedora systemd-logind[1070]: /boot/loader/entries/7c179cae594047adb84ca233d52c7e3f-7.1.3-100.fc43.x86_64.conf:6: Unknown line 'g>
+
+Jul 16 22:55:43 fedora systemd-logind[1070]: /boot/loader/entries/7c179cae594047adb84ca233d52c7e3f-7.1.3-100.fc43.x86_64.conf:7: Unknown line 'g>
+
+Jul 16 22:55:43 fedora systemd-logind[1070]: /boot/loader/entries/7c179cae594047adb84ca233d52c7e3f-7.1.3-100.fc43.x86_64.conf:8: Unknown line 'g>
+
+Jul 16 22:55:43 fedora systemd-logind[1070]: /boot/loader/entries/7c179cae594047adb84ca233d52c7e3f-7.1.3-201.fc44.x86_64.conf:6: Unknown line 'g>
+
+Jul 16 22:55:43 fedora systemd-logind[1070]: /boot/loader/entries/7c179cae594047adb84ca233d52c7e3f-7.1.3-201.fc44.x86_64.conf:7: Unknown line 'g>
+
+Jul 16 22:55:43 fedora systemd-logind[1070]: /boot/loader/entries/7c179cae594047adb84ca233d52c7e3f-7.1.3-201.fc44.x86_64.conf:8: Unknown line 'g>
+
+Jul 16 22:55:43 fedora systemd-logind[1070]: /boot/loader/entries/7c179cae594047adb84ca233d52c7e3f-0-rescue.conf:6: Unknown line 'grub_users', i>
+
+Jul 16 22:55:43 fedora systemd-logind[1070]: /boot/loader/entries/7c179cae594047adb84ca233d52c7e3f-0-rescue.conf:7: Unknown line 'grub_arg', ign>
+
+Jul 16 22:55:43 fedora systemd-logind[1070]: /boot/loader/entries/7c179cae594047adb84ca233d52c7e3f-0-rescue.conf:8: Unknown line 'grub_class', i>
+
+Jul 16 22:55:43 fedora systemd-logind[1070]: /boot/loader/entries/7c179cae594047adb84ca233d52c7e3f-7.1.3-101.fc43.x86_64.conf:6: Unknown line 'g>
+
+Jul 16 22:55:43 fedora systemd-logind[1070]: /boot/loader/entries/7c179cae594047adb84ca233d52c7e3f-7.1.3-101.fc43.x86_64.conf:7: Unknown line 'g>
+
+Jul 16 22:55:43 fedora systemd-logind[1070]: /boot/loader/entries/7c179cae594047adb84ca233d52c7e3f-7.1.3-101.fc43.x86_64.conf:8: Unknown line 'g>
+
+Jul 16 22:55:43 fedora systemd-logind[1070]: /boot/loader/entries/7c179cae594047adb84ca233d52c7e3f-7.1.3-100.fc43.x86_64.conf:6: Unknown line 'g>
+
+Jul 16 22:55:43 fedora systemd-logind[1070]: /boot/loader/entries/7c179cae594047adb84ca233d52c7e3f-7.1.3-100.fc43.x86_64.conf:7: Unknown line 'g>
+
+Jul 16 22:55:43 fedora systemd-logind[1070]: /boot/loader/entries/7c179cae594047adb84ca233d52c7e3f-7.1.3-100.fc43.x86_64.conf:8: Unknown line 'g>
+
+Jul 16 22:55:43 fedora systemd-logind[1070]: /boot/loader/entries/7c179cae594047adb84ca233d52c7e3f-7.1.3-201.fc44.x86_64.conf:6: Unknown line 'g>
+
+Jul 16 22:55:43 fedora systemd-logind[1070]: /boot/loader/entries/7c179cae594047adb84ca233d52c7e3f-7.1.3-201.fc44.x86_64.conf:7: Unknown line 'g>
+
+Jul 16 22:55:43 fedora systemd-logind[1070]: /boot/loader/entries/7c179cae594047adb84ca233d52c7e3f-7.1.3-201.fc44.x86_64.conf:8: Unknown line 'g>
+
+Jul 16 22:55:43 fedora systemd-logind[1070]: /boot/loader/entries/7c179cae594047adb84ca233d52c7e3f-0-rescue.conf:6: Unknown line 'grub_users', i>
+
+Jul 16 22:55:43 fedora systemd-logind[1070]: /boot/loader/entries/7c179cae594047adb84ca233d52c7e3f-0-rescue.conf:7: Unknown line 'grub_arg', ign>
+
+Jul 16 22:55:43 fedora systemd-logind[1070]: /boot/loader/entries/7c179cae594047adb84ca233d52c7e3f-0-rescue.conf:8: Unknown line 'grub_class', i>
+
+Jul 16 22:55:43 2400-1a00-4b2d.ip6.wlink.com.np gsd-usb-protection[1621]: Failed to fetch USBGuard parameters: GDBus.Error:org.freedesktop.DBus.>
+
+Jul 16 22:55:43 2400-1a00-4b2d.ip6.wlink.com.np gsd-media-keys[1603]: Failed to grab accelerator for keybinding settings:hibernate
+
+Jul 16 22:55:43 2400-1a00-4b2d.ip6.wlink.com.np gsd-media-keys[1603]: Failed to grab accelerator for keybinding settings:playback-repeat
+
+Jul 16 22:55:44 2400-1a00-4b2d.ip6.wlink.com.np gnome-shell[1362]: Failed to record usage: GDBus.Error:org.freedesktop.MalcontentTimer1.Child.Er>
+
+Jul 16 22:55:44 2400-1a00-4b2d.ip6.wlink.com.np gnome-shell[1362]: Type GITypeInfo of property NM.Object::client does not match return type GITy>
+
+Jul 16 22:55:47 2400-1a00-4b2d.ip6.wlink.com.np gnome-keyring-daemon[2320]: discover_other_daemon: 0
+
+Jul 16 22:55:53 2400-1a00-4b2d.ip6.wlink.com.np gdm-password][2326]: gkr-pam: unable to locate daemon control file
+
+Jul 16 22:56:00 2400-1a00-4b2d.ip6.wlink.com.np gdm-password][2405]: gkr-pam: unable to locate daemon control file
+
+Jul 16 22:56:01 2400-1a00-4b2d.ip6.wlink.com.np kernel: amdgpu: no gpu node! Cannot create KFD process
+
+Jul 16 22:56:01 2400-1a00-4b2d.ip6.wlink.com.np gsd-media-keys[1603]: Unable to get default source
+
+Jul 16 22:56:01 2400-1a00-4b2d.ip6.wlink.com.np gsd-media-keys[1603]: Unable to get default sink
+
+Jul 16 22:56:01 2400-1a00-4b2d.ip6.wlink.com.np systemd-logind[1070]: /boot/loader/entries/7c179cae594047adb84ca233d52c7e3f-7.1.3-101.fc43.x86_6>
+
+Jul 16 22:56:01 2400-1a00-4b2d.ip6.wlink.com.np systemd-logind[1070]: /boot/loader/entries/7c179cae594047adb84ca233d52c7e3f-7.1.3-101.fc43.x86_6>
+
+Jul 16 22:56:01 2400-1a00-4b2d.ip6.wlink.com.np systemd-logind[1070]: /boot/loader/entries/7c179cae594047adb84ca233d52c7e3f-7.1.3-101.fc43.x86_6>
+
+Jul 16 22:56:01 2400-1a00-4b2d.ip6.wlink.com.np systemd-logind[1070]: /boot/loader/entries/7c179cae594047adb84ca233d52c7e3f-7.1.3-100.fc43.x86_6>
+
+Jul 16 22:56:01 2400-1a00-4b2d.ip6.wlink.com.np systemd-logind[1070]: /boot/loader/entries/7c179cae594047adb84ca233d52c7e3f-7.1.3-100.fc43.x86_6>
+
+Jul 16 22:56:01 2400-1a00-4b2d.ip6.wlink.com.np systemd-logind[1070]: /boot/loader/entries/7c179cae594047adb84ca233d52c7e3f-7.1.3-100.fc43.x86_6>
+
+Jul 16 22:56:01 2400-1a00-4b2d.ip6.wlink.com.np systemd-logind[1070]: /boot/loader/entries/7c179cae594047adb84ca233d52c7e3f-7.1.3-201.fc44.x86_6>
+
+Jul 16 22:56:01 2400-1a00-4b2d.ip6.wlink.com.np systemd-logind[1070]: /boot/loader/entries/7c179cae594047adb84ca233d52c7e3f-7.1.3-201.fc44.x86_6>
+
+Jul 16 22:56:01 2400-1a00-4b2d.ip6.wlink.com.np systemd-logind[1070]: /boot/loader/entries/7c179cae594047adb84ca233d52c7e3f-7.1.3-201.fc44.x86_6>
+
+Jul 16 22:56:01 2400-1a00-4b2d.ip6.wlink.com.np systemd-logind[1070]: /boot/loader/entries/7c179cae594047adb84ca233d52c7e3f-0-rescue.conf:6: Unk>
+
+Jul 16 22:56:01 2400-1a00-4b2d.ip6.wlink.com.np systemd-logind[1070]: /boot/loader/entries/7c179cae594047adb84ca233d52c7e3f-0-rescue.conf:7: Unk>
+
+Jul 16 22:56:01 2400-1a00-4b2d.ip6.wlink.com.np systemd-logind[1070]: /boot/loader/entries/7c179cae594047adb84ca233d52c7e3f-0-rescue.conf:8: Unk>
+
+Jul 16 22:56:01 2400-1a00-4b2d.ip6.wlink.com.np gnome-session-service[2619]: App liveinst-setup.desktop sets X-GNOME-Autostart-Phase, but gnome->
+
+Jul 16 22:56:01 2400-1a00-4b2d.ip6.wlink.com.np gnome-session-service[2619]: App xdg-user-dirs.desktop sets X-GNOME-Autostart-Phase, but gnome-s>
+
+Jul 16 22:56:01 2400-1a00-4b2d.ip6.wlink.com.np gnome-session-service[2619]: App at-spi-dbus-bus.desktop sets X-GNOME-Autostart-Phase, but gnome>
+
+Jul 16 22:56:01 2400-1a00-4b2d.ip6.wlink.com.np gnome-session-service[2619]: App gnome-keyring-pkcs11.desktop sets X-GNOME-Autostart-Phase, but >
+
+Jul 16 22:56:01 2400-1a00-4b2d.ip6.wlink.com.np gnome-session-service[2619]: App gnome-keyring-secrets.desktop sets X-GNOME-Autostart-Phase, but>
+
+Jul 16 22:56:01 2400-1a00-4b2d.ip6.wlink.com.np gnome-session-service[2619]: App gnome-keyring-ssh.desktop sets X-GNOME-Autostart-Phase, but gno>
+
+Jul 16 22:56:01 2400-1a00-4b2d.ip6.wlink.com.np gnome-session-service[2619]: App spice-vdagent.desktop sets X-GNOME-Autostart-Phase, but gnome-s>
+
+Jul 16 22:56:01 2400-1a00-4b2d.ip6.wlink.com.np systemd-logind[1070]: /boot/loader/entries/7c179cae594047adb84ca233d52c7e3f-7.1.3-101.fc43.x86_6>
+
+Jul 16 22:56:01 2400-1a00-4b2d.ip6.wlink.com.np systemd-logind[1070]: /boot/loader/entries/7c179cae594047adb84ca233d52c7e3f-7.1.3-101.fc43.x86_6>
+
+Jul 16 22:56:01 2400-1a00-4b2d.ip6.wlink.com.np systemd-logind[1070]: /boot/loader/entries/7c179cae594047adb84ca233d52c7e3f-7.1.3-101.fc43.x86_6>
+
+Jul 16 22:56:01 2400-1a00-4b2d.ip6.wlink.com.np systemd-logind[1070]: /boot/loader/entries/7c179cae594047adb84ca233d52c7e3f-7.1.3-100.fc43.x86_6>
+
+Jul 16 22:56:01 2400-1a00-4b2d.ip6.wlink.com.np systemd-logind[1070]: /boot/loader/entries/7c179cae594047adb84ca233d52c7e3f-7.1.3-100.fc43.x86_6>
+
+Jul 16 22:56:01 2400-1a00-4b2d.ip6.wlink.com.np systemd-logind[1070]: /boot/loader/entries/7c179cae594047adb84ca233d52c7e3f-7.1.3-100.fc43.x86_6>
+
+Jul 16 22:56:01 2400-1a00-4b2d.ip6.wlink.com.np systemd-logind[1070]: /boot/loader/entries/7c179cae594047adb84ca233d52c7e3f-7.1.3-201.fc44.x86_6>
+
+Jul 16 22:56:01 2400-1a00-4b2d.ip6.wlink.com.np systemd-logind[1070]: /boot/loader/entries/7c179cae594047adb84ca233d52c7e3f-7.1.3-201.fc44.x86_6>
+
+Jul 16 22:56:01 2400-1a00-4b2d.ip6.wlink.com.np systemd-logind[1070]: /boot/loader/entries/7c179cae594047adb84ca233d52c7e3f-7.1.3-201.fc44.x86_6>
+
+Jul 16 22:56:01 2400-1a00-4b2d.ip6.wlink.com.np systemd-logind[1070]: /boot/loader/entries/7c179cae594047adb84ca233d52c7e3f-0-rescue.conf:6: Unk>
+
+Jul 16 22:56:01 2400-1a00-4b2d.ip6.wlink.com.np systemd-logind[1070]: /boot/loader/entries/7c179cae594047adb84ca233d52c7e3f-0-rescue.conf:7: Unk>
+
+Jul 16 22:56:01 2400-1a00-4b2d.ip6.wlink.com.np systemd-logind[1070]: /boot/loader/entries/7c179cae594047adb84ca233d52c7e3f-0-rescue.conf:8: Unk>
+
+Jul 16 22:56:03 2400-1a00-4b2d.ip6.wlink.com.np systemd-logind[1070]: /boot/loader/entries/7c179cae594047adb84ca233d52c7e3f-7.1.3-101.fc43.x86_6>
+
+Jul 16 22:56:03 2400-1a00-4b2d.ip6.wlink.com.np systemd-logind[1070]: /boot/loader/entries/7c179cae594047adb84ca233d52c7e3f-7.1.3-101.fc43.x86_6>
+
+Jul 16 22:56:03 2400-1a00-4b2d.ip6.wlink.com.np systemd-logind[1070]: /boot/loader/entries/7c179cae594047adb84ca233d52c7e3f-7.1.3-101.fc43.x86_6>
+
+Jul 16 22:56:03 2400-1a00-4b2d.ip6.wlink.com.np systemd-logind[1070]: /boot/loader/entries/7c179cae594047adb84ca233d52c7e3f-7.1.3-100.fc43.x86_6>
+
+Jul 16 22:56:03 2400-1a00-4b2d.ip6.wlink.com.np systemd-logind[1070]: /boot/loader/entries/7c179cae594047adb84ca233d52c7e3f-7.1.3-100.fc43.x86_6>
+
+Jul 16 22:56:03 2400-1a00-4b2d.ip6.wlink.com.np systemd-logind[1070]: /boot/loader/entries/7c179cae594047adb84ca233d52c7e3f-7.1.3-100.fc43.x86_6>
+
+Jul 16 22:56:03 2400-1a00-4b2d.ip6.wlink.com.np systemd-logind[1070]: /boot/loader/entries/7c179cae594047adb84ca233d52c7e3f-7.1.3-201.fc44.x86_6>
+
+Jul 16 22:56:03 2400-1a00-4b2d.ip6.wlink.com.np systemd-logind[1070]: /boot/loader/entries/7c179cae594047adb84ca233d52c7e3f-7.1.3-201.fc44.x86_6>
+
+Jul 16 22:56:03 2400-1a00-4b2d.ip6.wlink.com.np systemd-logind[1070]: /boot/loader/entries/7c179cae594047adb84ca233d52c7e3f-7.1.3-201.fc44.x86_6>
+
+Jul 16 22:56:03 2400-1a00-4b2d.ip6.wlink.com.np systemd-logind[1070]: /boot/loader/entries/7c179cae594047adb84ca233d52c7e3f-0-rescue.conf:6: Unk>
+
+Jul 16 22:56:03 2400-1a00-4b2d.ip6.wlink.com.np systemd-logind[1070]: /boot/loader/entries/7c179cae594047adb84ca233d52c7e3f-0-rescue.conf:7: Unk>
+
+Jul 16 22:56:03 2400-1a00-4b2d.ip6.wlink.com.np systemd-logind[1070]: /boot/loader/entries/7c179cae594047adb84ca233d52c7e3f-0-rescue.conf:8: Unk>
+
+Jul 16 22:56:04 2400-1a00-4b2d.ip6.wlink.com.np systemd-logind[1070]: /boot/loader/entries/7c179cae594047adb84ca233d52c7e3f-7.1.3-101.fc43.x86_6>
+
+Jul 16 22:56:04 2400-1a00-4b2d.ip6.wlink.com.np systemd-logind[1070]: /boot/loader/entries/7c179cae594047adb84ca233d52c7e3f-7.1.3-101.fc43.x86_6>
+
+Jul 16 22:56:04 2400-1a00-4b2d.ip6.wlink.com.np systemd-logind[1070]: /boot/loader/entries/7c179cae594047adb84ca233d52c7e3f-7.1.3-101.fc43.x86_6>
+
+Jul 16 22:56:04 2400-1a00-4b2d.ip6.wlink.com.np systemd-logind[1070]: /boot/loader/entries/7c179cae594047adb84ca233d52c7e3f-7.1.3-100.fc43.x86_6>
+
+Jul 16 22:56:04 2400-1a00-4b2d.ip6.wlink.com.np systemd-logind[1070]: /boot/loader/entries/7c179cae594047adb84ca233d52c7e3f-7.1.3-100.fc43.x86_6>
+
+Jul 16 22:56:04 2400-1a00-4b2d.ip6.wlink.com.np systemd-logind[1070]: /boot/loader/entries/7c179cae594047adb84ca233d52c7e3f-7.1.3-100.fc43.x86_6>
+
+Jul 16 22:56:04 2400-1a00-4b2d.ip6.wlink.com.np systemd-logind[1070]: /boot/loader/entries/7c179cae594047adb84ca233d52c7e3f-7.1.3-201.fc44.x86_6>
+
+Jul 16 22:56:04 2400-1a00-4b2d.ip6.wlink.com.np systemd-logind[1070]: /boot/loader/entries/7c179cae594047adb84ca233d52c7e3f-7.1.3-201.fc44.x86_6>
+
+Jul 16 22:56:04 2400-1a00-4b2d.ip6.wlink.com.np systemd-logind[1070]: /boot/loader/entries/7c179cae594047adb84ca233d52c7e3f-7.1.3-201.fc44.x86_6>
+
+Jul 16 22:56:04 2400-1a00-4b2d.ip6.wlink.com.np systemd-logind[1070]: /boot/loader/entries/7c179cae594047adb84ca233d52c7e3f-0-rescue.conf:6: Unk>
+
+Jul 16 22:56:04 2400-1a00-4b2d.ip6.wlink.com.np systemd-logind[1070]: /boot/loader/entries/7c179cae594047adb84ca233d52c7e3f-0-rescue.conf:7: Unk>
+
+Jul 16 22:56:04 2400-1a00-4b2d.ip6.wlink.com.np systemd-logind[1070]: /boot/loader/entries/7c179cae594047adb84ca233d52c7e3f-0-rescue.conf:8: Unk>
+
+Jul 16 22:56:04 2400-1a00-4b2d.ip6.wlink.com.np systemd-logind[1070]: /boot/loader/entries/7c179cae594047adb84ca233d52c7e3f-7.1.3-101.fc43.x86_6>
+
+Jul 16 22:56:04 2400-1a00-4b2d.ip6.wlink.com.np systemd-logind[1070]: /boot/loader/entries/7c179cae594047adb84ca233d52c7e3f-7.1.3-101.fc43.x86_6>
+
+Jul 16 22:56:04 2400-1a00-4b2d.ip6.wlink.com.np systemd-logind[1070]: /boot/loader/entries/7c179cae594047adb84ca233d52c7e3f-7.1.3-101.fc43.x86_6>
+
+Jul 16 22:56:04 2400-1a00-4b2d.ip6.wlink.com.np systemd-logind[1070]: /boot/loader/entries/7c179cae594047adb84ca233d52c7e3f-7.1.3-100.fc43.x86_6>
+
+Jul 16 22:56:04 2400-1a00-4b2d.ip6.wlink.com.np systemd-logind[1070]: /boot/loader/entries/7c179cae594047adb84ca233d52c7e3f-7.1.3-100.fc43.x86_6>
+
+Jul 16 22:56:04 2400-1a00-4b2d.ip6.wlink.com.np systemd-logind[1070]: /boot/loader/entries/7c179cae594047adb84ca233d52c7e3f-7.1.3-100.fc43.x86_6>
+
+Jul 16 22:56:04 2400-1a00-4b2d.ip6.wlink.com.np systemd-logind[1070]: /boot/loader/entries/7c179cae594047adb84ca233d52c7e3f-7.1.3-201.fc44.x86_6>
+
+Jul 16 22:56:04 2400-1a00-4b2d.ip6.wlink.com.np systemd-logind[1070]: /boot/loader/entries/7c179cae594047adb84ca233d52c7e3f-7.1.3-201.fc44.x86_6>
+
+Jul 16 22:56:04 2400-1a00-4b2d.ip6.wlink.com.np systemd-logind[1070]: /boot/loader/entries/7c179cae594047adb84ca233d52c7e3f-7.1.3-201.fc44.x86_6>
+
+Jul 16 22:56:04 2400-1a00-4b2d.ip6.wlink.com.np systemd-logind[1070]: /boot/loader/entries/7c179cae594047adb84ca233d52c7e3f-0-rescue.conf:6: Unk>
+
+Jul 16 22:56:04 2400-1a00-4b2d.ip6.wlink.com.np systemd-logind[1070]: /boot/loader/entries/7c179cae594047adb84ca233d52c7e3f-0-rescue.conf:7: Unk>
+
+Jul 16 22:56:04 2400-1a00-4b2d.ip6.wlink.com.np systemd-logind[1070]: /boot/loader/entries/7c179cae594047adb84ca233d52c7e3f-0-rescue.conf:8: Unk>
+
+Jul 16 22:56:04 2400-1a00-4b2d.ip6.wlink.com.np gsd-keyboard[2807]: g_variant_unref: assertion 'value != NULL' failed
+
+Jul 16 22:56:04 2400-1a00-4b2d.ip6.wlink.com.np gnome-session-service[2619]: Could not create transient scope for PID 2863: GDBus.Error:org.free>
+
+Jul 16 22:56:04 2400-1a00-4b2d.ip6.wlink.com.np gnome-session-service[2619]: Could not create transient scope for PID 2893: GDBus.Error:org.free>
+
+Jul 16 22:56:04 2400-1a00-4b2d.ip6.wlink.com.np gsd-media-keys[2812]: Failed to grab accelerator for keybinding settings:hibernate
+
+Jul 16 22:56:04 2400-1a00-4b2d.ip6.wlink.com.np gsd-media-keys[2812]: Failed to grab accelerator for keybinding settings:playback-repeat
+
+Jul 16 22:56:05 2400-1a00-4b2d.ip6.wlink.com.np goa-identity-se[3209]: GoaKerberosIdentityManager: Using polling for change notification for cre>
+
+Jul 16 22:56:05 2400-1a00-4b2d.ip6.wlink.com.np gsd-usb-protection[2839]: Failed to fetch USBGuard parameters: GDBus.Error:org.freedesktop.DBus.>
+
+Jul 16 22:56:06 2400-1a00-4b2d.ip6.wlink.com.np gnome-shell[1362]: Gio.IOErrorEnum: GDBus.Error:org.freedesktop.MalcontentTimer1.Child.Error.Ide>
+
+                                                                   
+
+                                                                   Stack trace:
+
+                                                                     asyncCallback@resource:///org/gnome/gjs/modules/core/overrides/Gio.js:115:23
+
+                                                                     @resource:///org/gnome/shell/ui/init.js:20:20
+
+                                                                     
+
+Jul 16 22:56:06 2400-1a00-4b2d.ip6.wlink.com.np gnome-shell[2644]: Type GITypeInfo of property NM.Object::client does not match return type GITy>
+
+Jul 16 22:56:08 2400-1a00-4b2d.ip6.wlink.com.np gnome-keyring-daemon[3612]: discover_other_daemon: 1
+
+Jul 16 22:56:08 2400-1a00-4b2d.ip6.wlink.com.np systemd[1305]: dbus-:1.2-org.gnome.Settings.GlobalShortcutsProvider@0.service: Failed with resul>
+
+Jul 16 22:56:08 2400-1a00-4b2d.ip6.wlink.com.np wireplumber[1357]: pw.core: 0x555868844b40: leaked proxy 0x55586875a2e0 id:13
+
+Jul 16 22:56:08 2400-1a00-4b2d.ip6.wlink.com.np wireplumber[1357]: pw.core: 0x555868844b40: leaked proxy 0x5558688c6b80 id:14
+
+Jul 16 22:56:08 2400-1a00-4b2d.ip6.wlink.com.np gnome-shell[2644]: Type GITypeInfo of property Geoclue.Simple::location does not match return ty>
+
+Jul 16 22:56:16 2400-1a00-4b2d.ip6.wlink.com.np systemd-logind[1070]: /boot/loader/entries/7c179cae594047adb84ca233d52c7e3f-7.1.3-101.fc43.x86_6>
+
+Jul 16 22:56:16 2400-1a00-4b2d.ip6.wlink.com.np systemd-logind[1070]: /boot/loader/entries/7c179cae594047adb84ca233d52c7e3f-7.1.3-101.fc43.x86_6>
+
+Jul 16 22:56:16 2400-1a00-4b2d.ip6.wlink.com.np systemd-logind[1070]: /boot/loader/entries/7c179cae594047adb84ca233d52c7e3f-7.1.3-101.fc43.x86_6>
+
+Jul 16 22:56:16 2400-1a00-4b2d.ip6.wlink.com.np systemd-logind[1070]: /boot/loader/entries/7c179cae594047adb84ca233d52c7e3f-7.1.3-100.fc43.x86_6>
+
+Jul 16 22:56:16 2400-1a00-4b2d.ip6.wlink.com.np systemd-logind[1070]: /boot/loader/entries/7c179cae594047adb84ca233d52c7e3f-7.1.3-100.fc43.x86_6>
+
+Jul 16 22:56:16 2400-1a00-4b2d.ip6.wlink.com.np systemd-logind[1070]: /boot/loader/entries/7c179cae594047adb84ca233d52c7e3f-7.1.3-100.fc43.x86_6>
+
+Jul 16 22:56:16 2400-1a00-4b2d.ip6.wlink.com.np systemd-logind[1070]: /boot/loader/entries/7c179cae594047adb84ca233d52c7e3f-7.1.3-201.fc44.x86_6>
+
+Jul 16 22:56:16 2400-1a00-4b2d.ip6.wlink.com.np systemd-logind[1070]: /boot/loader/entries/7c179cae594047adb84ca233d52c7e3f-7.1.3-201.fc44.x86_6>
+
+Jul 16 22:56:16 2400-1a00-4b2d.ip6.wlink.com.np systemd-logind[1070]: /boot/loader/entries/7c179cae594047adb84ca233d52c7e3f-7.1.3-201.fc44.x86_6>
+
+Jul 16 22:56:16 2400-1a00-4b2d.ip6.wlink.com.np systemd-logind[1070]: /boot/loader/entries/7c179cae594047adb84ca233d52c7e3f-0-rescue.conf:6: Unk>
+
+Jul 16 22:56:16 2400-1a00-4b2d.ip6.wlink.com.np systemd-logind[1070]: /boot/loader/entries/7c179cae594047adb84ca233d52c7e3f-0-rescue.conf:7: Unk>
+
+Jul 16 22:56:16 2400-1a00-4b2d.ip6.wlink.com.np systemd-logind[1070]: /boot/loader/entries/7c179cae594047adb84ca233d52c7e3f-0-rescue.conf:8: Unk>
+
+Jul 16 22:56:29 2400-1a00-4b2d.ip6.wlink.com.np gnome-shell[2644]: Couldn't find suitable cursor plane format for /dev/dri/card0, disabling HW c>
+
+Jul 16 22:56:41 2400-1a00-4b2d.ip6.wlink.com.np org.gnome.Nautilus[4686]: Failed to add emblem. “. GThemedIcon emblem-unwritable-symbolic unwrit>
+
+Jul 16 22:57:55 2400-1a00-4b2d.ip6.wlink.com.np systemd-logind[1070]: Existing logind session ID 3 used by new audit session, ignoring.
+
+Jul 16 22:57:55 2400-1a00-4b2d.ip6.wlink.com.np sudo[5832]: pam_systemd(sudo:session): Failed to check if /run/user/0/bus exists, ignoring: Perm>
+
+Jul 16 22:57:57 2400-1a00-4b2d.ip6.wlink.com.np systemd-logind[1070]: Existing logind session ID 3 used by new audit session, ignoring.
+
+Jul 16 22:57:57 2400-1a00-4b2d.ip6.wlink.com.np sudo[5910]: pam_systemd(sudo:session): Failed to check if /run/user/0/bus exists, ignoring: Perm>
+
+Jul 16 22:59:37 2400-1a00-4b2d.ip6.wlink.com.np systemd-logind[1070]: Existing logind session ID 3 used by new audit session, ignoring.
+
+Jul 16 22:59:37 2400-1a00-4b2d.ip6.wlink.com.np sudo[6008]: pam_systemd(sudo:session): Failed to check if /run/user/0/bus exists, ignoring: Perm>
+
+Jul 16 23:02:15 2400-1a00-4b2d.ip6.wlink.com.np systemd-logind[1070]: Existing logind session ID 3 used by new audit session, ignoring.
+
+Jul 16 23:02:15 2400-1a00-4b2d.ip6.wlink.com.np sudo[6513]: pam_systemd(sudo:session): Failed to check if /run/user/0/bus exists, ignoring: Perm>
+
+Jul 16 23:02:27 2400-1a00-4b2d.ip6.wlink.com.np systemd-logind[1070]: Existing logind session ID 3 used by new audit session, ignoring.
+
+Jul 16 23:02:27 2400-1a00-4b2d.ip6.wlink.com.np sudo[6675]: pam_systemd(sudo:session): Failed to check if /run/user/0/bus exists, ignoring: Perm>
+
+Jul 16 23:02:40 2400-1a00-4b2d.ip6.wlink.com.np systemd-logind[1070]: Existing logind session ID 3 used by new audit session, ignoring.
+
+Jul 16 23:02:40 2400-1a00-4b2d.ip6.wlink.com.np sudo[6890]: pam_systemd(sudo:session): Failed to check if /run/user/0/bus exists, ignoring: Perm>
+
+Jul 16 23:03:02 2400-1a00-4b2d.ip6.wlink.com.np systemd-logind[1070]: Existing logind session ID 3 used by new audit session, ignoring.
+
+Jul 16 23:03:02 2400-1a00-4b2d.ip6.wlink.com.np sudo[7049]: pam_systemd(sudo:session): Failed to check if /run/user/0/bus exists, ignoring: Perm>
+
+Jul 16 23:03:09 2400-1a00-4b2d.ip6.wlink.com.np systemd-logind[1070]: Existing logind session ID 3 used by new audit session, ignoring.
+
+Jul 16 23:03:09 2400-1a00-4b2d.ip6.wlink.com.np sudo[8100]: pam_systemd(sudo:session): Failed to check if /run/user/0/bus exists, ignoring: Perm>
+
+Jul 16 23:03:27 2400-1a00-4b2d.ip6.wlink.com.np systemd-logind[1070]: Existing logind session ID 3 used by new audit session, ignoring.
+
+Jul 16 23:03:27 2400-1a00-4b2d.ip6.wlink.com.np sudo[8248]: pam_systemd(sudo:session): Failed to check if /run/user/0/bus exists, ignoring: Perm>
+
+Jul 16 23:03:31 2400-1a00-4b2d.ip6.wlink.com.np systemd-logind[1070]: Existing logind session ID 3 used by new audit session, ignoring.
+
+Jul 16 23:03:31 2400-1a00-4b2d.ip6.wlink.com.np sudo[8290]: pam_systemd(sudo:session): Failed to check if /run/user/0/bus exists, ignoring: Perm>
+
+Jul 16 23:04:41 2400-1a00-4b2d.ip6.wlink.com.np org.gnome.Nautilus[4686]: Failed to add emblem. “. GThemedIcon emblem-unwritable-symbolic unwrit>
+
+Jul 16 23:04:45 2400-1a00-4b2d.ip6.wlink.com.np gnome-calendar[8443]: The resource style-dark.css is deprecated and shouldn't be used anymore. U>
+
+Jul 16 23:04:45 2400-1a00-4b2d.ip6.wlink.com.np gnome-calendar[8443]: The resource style-hc.css is deprecated and shouldn't be used anymore. Use>
+
+Jul 16 23:04:45 2400-1a00-4b2d.ip6.wlink.com.np gnome-calendar[8443]: The resource style-hc-dark.css is deprecated and shouldn't be used anymore>
+
+Jul 16 23:04:45 2400-1a00-4b2d.ip6.wlink.com.np systemd-logind[1070]: /boot/loader/entries/7c179cae594047adb84ca233d52c7e3f-7.1.3-101.fc43.x86_6>
+
+Jul 16 23:04:45 2400-1a00-4b2d.ip6.wlink.com.np systemd-logind[1070]: /boot/loader/entries/7c179cae594047adb84ca233d52c7e3f-7.1.3-101.fc43.x86_6>
+
+Jul 16 23:04:45 2400-1a00-4b2d.ip6.wlink.com.np systemd-logind[1070]: /boot/loader/entries/7c179cae594047adb84ca233d52c7e3f-7.1.3-101.fc43.x86_6>
+
+Jul 16 23:04:45 2400-1a00-4b2d.ip6.wlink.com.np systemd-logind[1070]: /boot/loader/entries/7c179cae594047adb84ca233d52c7e3f-7.1.3-100.fc43.x86_6>
+
+Jul 16 23:04:45 2400-1a00-4b2d.ip6.wlink.com.np systemd-logind[1070]: /boot/loader/entries/7c179cae594047adb84ca233d52c7e3f-7.1.3-100.fc43.x86_6>
+
+Jul 16 23:04:45 2400-1a00-4b2d.ip6.wlink.com.np systemd-logind[1070]: /boot/loader/entries/7c179cae594047adb84ca233d52c7e3f-7.1.3-100.fc43.x86_6>
+
+Jul 16 23:04:45 2400-1a00-4b2d.ip6.wlink.com.np systemd-logind[1070]: /boot/loader/entries/7c179cae594047adb84ca233d52c7e3f-7.1.3-201.fc44.x86_6>
+
+Jul 16 23:04:45 2400-1a00-4b2d.ip6.wlink.com.np systemd-logind[1070]: /boot/loader/entries/7c179cae594047adb84ca233d52c7e3f-7.1.3-201.fc44.x86_6>
+
+Jul 16 23:04:45 2400-1a00-4b2d.ip6.wlink.com.np systemd-logind[1070]: /boot/loader/entries/7c179cae594047adb84ca233d52c7e3f-7.1.3-201.fc44.x86_6>
+
+Jul 16 23:04:45 2400-1a00-4b2d.ip6.wlink.com.np systemd-logind[1070]: /boot/loader/entries/7c179cae594047adb84ca233d52c7e3f-0-rescue.conf:6: Unk>
+
+Jul 16 23:04:45 2400-1a00-4b2d.ip6.wlink.com.np systemd-logind[1070]: /boot/loader/entries/7c179cae594047adb84ca233d52c7e3f-0-rescue.conf:7: Unk>
+
+Jul 16 23:04:45 2400-1a00-4b2d.ip6.wlink.com.np systemd-logind[1070]: /boot/loader/entries/7c179cae594047adb84ca233d52c7e3f-0-rescue.conf:8: Unk>
+
+Jul 16 23:08:12 2400-1a00-4b2d.ip6.wlink.com.np systemd-logind[1070]: Existing logind session ID 3 used by new audit session, ignoring.
+
+Jul 16 23:08:13 2400-1a00-4b2d.ip6.wlink.com.np sudo[9144]: pam_systemd(sudo:session): Failed to check if /run/user/0/bus exists, ignoring: Perm>
+
+Jul 16 23:08:17 2400-1a00-4b2d.ip6.wlink.com.np systemd-logind[1070]: Existing logind session ID 3 used by new audit session, ignoring.
+
+Jul 16 23:08:17 2400-1a00-4b2d.ip6.wlink.com.np sudo[9224]: pam_systemd(sudo:session): Failed to check if /run/user/0/bus exists, ignoring: Perm>
+
+
+
+┏[kenkane][xSIGINT]
+
+┖[~]
+
+   systemctl status sys-module-fuse.device
+
+● sys-module-fuse.device - /sys/module/fuse
+
+     Loaded: loaded
+
+     Active: active (plugged) since Thu 2026-07-16 22:54:49 +0545; 13min ago
+
+ Invocation: e87436ae1cc94efea624cc014911ee2d
+
+     Device: /sys/module/fuse
+
+┏[kenkane]
+
+┖[~]
+
+   systemctl cat sys-module-fuse.device
+
+No files found for sys-module-fuse.device.
+
+┏[kenkane][xERROR]
+
+┖[~]
+
+   systemctl list-dependencies sys-module-fuse.device
+
+sys-module-fuse.device
+
+● └─sys-fs-fuse-connections.mount
+
+┏[kenkane]
+
+┖[~]
+
+   lsmod | grep fuse
+
+fuse                  294912  9
+
+┏[kenkane]
+
+┖[~]
+
+   modinfo fuse
+
+filename:       /lib/modules/7.1.3-201.fc44.x86_64/kernel/fs/fuse/fuse.ko.xz
+
+alias:          devname:fuse
+
+alias:          char-major-10-229
+
+alias:          fs-fuseblk
+
+alias:          fs-fuse
+
+license:        GPL
+
+description:    Filesystem in Userspace
+
+author:         Miklos Szeredi <miklos@szeredi.hu>
+
+alias:          fs-fusectl
+
+depends:        
+
+intree:         Y
+
+name:           fuse
+
+retpoline:      Y
+
+vermagic:       7.1.3-201.fc44.x86_64 SMP preempt mod_unload 
+
+sig_id:         PKCS#7
+
+signer:         Fedora kernel signing key
+
+sig_key:        75:BB:ED:D0:8A:98:86:C1:91:64:B3:AB:1E:E5:5A:12:48:6B:C5:9B
+
+sig_hashalgo:   sha256
+
+signature:      44:36:C7:45:86:EA:E1:BE:5E:13:94:E2:19:19:98:9C:E0:0A:F7:7F:
+
+		10:1E:0D:CC:67:EF:85:DB:F1:B9:F4:7D:AE:30:C6:22:33:B5:A8:2E:
+
+		1A:89:C1:88:0F:C0:8A:AB:49:5C:DF:0F:2A:0A:E6:8E:76:90:39:73:
+
+		05:43:B4:26:F4:44:B8:FF:75:E8:14:90:48:18:4C:74:50:37:7F:81:
+
+		50:F5:CE:BF:0C:6C:93:F3:84:5D:D3:59:27:E7:E5:BB:48:46:D8:99:
+
+		4A:23:35:A3:C8:BE:24:19:3B:D3:35:63:8E:A2:F9:CF:E4:32:92:35:
+
+		FF:C5:7C:2B:BB:89:DF:99:1F:6A:BD:27:D0:AE:BB:BD:14:C4:86:0E:
+
+		9A:B5:AC:DD:B1:17:20:B6:08:76:F9:6F:69:4B:54:2E:4B:D6:A1:34:
+
+		C6:8B:24:4B:6C:31:C2:7C:12:68:DD:16:28:E0:50:58:69:B8:C7:28:
+
+		BA:92:40:E3:F3:03:00:AF:AB:40:F2:F3:FC:BC:0F:3A:CF:27:CF:6A:
+
+		A8:3E:C1:FE:EB:BF:23:E7:7D:21:9F:81:8E:D4:15:EA:37:C6:56:16:
+
+		E3:4D:8C:07:3F:E9:94:1A:C0:C8:E8:C1:62:42:50:29:28:B5:9C:67:
+
+		E0:0D:FA:EE:DE:20:25:4A:E3:ED:59:4D:E5:58:B1:7D:3C:EC:B5:01:
+
+		7C:A7:E1:94:B5:8B:E7:41:8C:23:D9:4A:CB:BF:F0:D5:AF:C1:2E:12:
+
+		C3:89:0F:05:4D:39:15:84:06:6C:0C:A4:DB:83:EF:08:09:99:3F:EF:
+
+		35:94:0B:6C:71:F4:C1:E1:31:4A:98:0E:79:F8:A9:41:0C:E7:29:AE:
+
+		3E:94:00:06:1B:7B:CF:40:26:4B:36:5E:A2:98:B1:8D:DA:4C:D0:84:
+
+		3B:60:09:59:E3:FC:6A:8C:9C:F1:67:81:67:17:03:4B:7A:39:E2:64:
+
+		7A:D1:0C:2C:B5:66:16:2A:29:00:A7:D4:21:5D:FF:32:8F:C5:79:BB:
+
+		FB:27:0F:5D:62:5F:B4:34:F4:72:BA:3F:04:20:A5:EE:9A:EE:25:DF:
+
+		2A:6C:B2:ED:4E:81:3B:DD:42:6C:F9:DF:C7:CC:80:25:95:D7:92:A5:
+
+		C3:73:AE:84:04:C2:79:91:CF:19:0C:BB:B8:73:50:C0:79:EC:82:65:
+
+		B1:79:26:62:98:90:62:B0:17:03:6E:BF:A9:27:F4:75:E2:D1:11:03:
+
+		3C:4D:D5:CC:A4:71:E1:12:1A:91:D7:77:0D:F5:CA:5B:54:C4:E3:92:
+
+		43:AC:BE:8A:21:8E:B8:22:50:1B:4B:4F:BE:F5:95:66:10:92:79:D0:
+
+		4C:DD:F4:88:DB:85:37:1B:13:C8:BD:F1
+
+parm:           enable_uring:Enable userspace communication through io-uring (bool)
+
+parm:           max_user_bgreq:Global limit for the maximum number of backgrounded requests an unprivileged user can set (uint)
+
+parm:           max_user_congthresh:Global limit for the maximum congestion threshold an unprivileged user can set (uint)
+
+parm:           allow_sys_admin_access:Allow users with CAP_SYS_ADMIN in initial userns to bypass allow_other access check (bool)
+
+parm:           inval_wq:Dentries invalidation work queue period in secs (>= 5). (uint)
+
+┏[kenkane]
+
+┖[~]
+
+   systemd-analyze blame | grep -E "mount|device|fuse"
+
+47.987s sys-module-fuse.device
+
+47.727s dev-disk-by\x2dpath-pci\x2d0000:00:17.0\x2data\x2d1\x2dpart3.device
+
+47.727s sys-devices-pci0000:00-0000:00:17.0-ata1-host0-target0:0:0-0:0:0:0-block-sda-sda3.device
+
+47.727s dev-disk-by\x2dpartuuid-0b9fbbe0\x2d1c82\x2d4c8d\x2db2e7\x2d297d4edd2c04.device
+
+47.727s dev-disk-by\x2dpath-pci\x2d0000:00:17.0\x2data\x2d1.0\x2dpart-by\x2dpartnum-3.device
+
+47.727s dev-disk-by\x2duuid-ab68ca4c\x2d8ec3\x2d4e3f\x2dadb6\x2de1ef0367282c.device
+
+47.726s dev-disk-by\x2dlabel-fedora.device
+
+47.726s dev-disk-by\x2dpath-pci\x2d0000:00:17.0\x2data\x2d1.0\x2dpart3.device
+
+47.726s dev-disk-by\x2dpath-pci\x2d0000:00:17.0\x2data\x2d1.0\x2dpart-by\x2duuid-ab68ca4c\x2d8ec3\x2d4e3f\x2dadb6\x2de1ef0367282c.device
+
+47.726s dev-disk-by\x2ddiskseq-1\x2dpart3.device
+
+47.726s dev-disk-by\x2did-ata\x2dGeonix_Gold_512GB_YS20221223122601\x2dpart3.device
+
+47.726s dev-disk-by\x2dpath-pci\x2d0000:00:17.0\x2data\x2d1.0\x2dpart-by\x2dpartuuid-0b9fbbe0\x2d1c82\x2d4c8d\x2db2e7\x2d297d4edd2c04.device
+
+47.726s dev-disk-by\x2dpath-pci\x2d0000:00:17.0\x2data\x2d1.0\x2dpart-by\x2dlabel-fedora.device
+
+47.726s dev-sda3.device
+
+47.622s dev-disk-by\x2ddesignator-esp.device
+
+47.622s dev-disk-by\x2dpath-pci\x2d0000:00:17.0\x2data\x2d1.0\x2dpart1.device
+
+47.622s dev-disk-by\x2ddiskseq-1\x2dpart1.device
+
+47.622s dev-disk-by\x2dpartlabel-EFI\x5cx20System\x5cx20Partition.device
+
+47.622s dev-disk-by\x2did-ata\x2dGeonix_Gold_512GB_YS20221223122601\x2dpart1.device
+
+47.622s dev-disk-by\x2dpath-pci\x2d0000:00:17.0\x2data\x2d1.0\x2dpart-by\x2dpartlabel-EFI\x5cx20System\x5cx20Partition.device
+
+47.622s dev-disk-by\x2dpath-pci\x2d0000:00:17.0\x2data\x2d1.0\x2dpart-by\x2dpartnum-1.device
+
+47.622s sys-devices-pci0000:00-0000:00:17.0-ata1-host0-target0:0:0-0:0:0:0-block-sda-sda1.device
+
+47.622s dev-disk-by\x2dpath-pci\x2d0000:00:17.0\x2data\x2d1\x2dpart1.device
+
+47.622s dev-sda1.device
+
+47.622s dev-disk-by\x2dpath-pci\x2d0000:00:17.0\x2data\x2d1.0\x2dpart-by\x2duuid-F2C9\x2dB36D.device
+
+47.622s dev-disk-by\x2duuid-F2C9\x2dB36D.device
+
+47.622s dev-disk-by\x2dpath-pci\x2d0000:00:17.0\x2data\x2d1.0\x2dpart-by\x2dpartuuid-e2ab3475\x2dfda7\x2d4b66\x2d80d3\x2d722f92b19e5a.device
+
+47.622s dev-disk-by\x2dpartuuid-e2ab3475\x2dfda7\x2d4b66\x2d80d3\x2d722f92b19e5a.device
+
+47.583s sys-devices-platform-serial8250-serial8250:0-serial8250:0.3-tty-ttyS3.device
+
+47.583s dev-ttyS3.device
+
+47.564s sys-devices-platform-serial8250-serial8250:0-serial8250:0.2-tty-ttyS2.device
+
+47.564s dev-ttyS2.device
+
+47.561s dev-disk-by\x2did-ata\x2dGeonix_Gold_512GB_YS20221223122601.device
+
+47.561s dev-disk-by\x2dpath-pci\x2d0000:00:17.0\x2data\x2d1.0.device
+
+47.561s dev-disk-by\x2ddiskseq-1.device
+
+47.561s dev-disk-by\x2dpath-pci\x2d0000:00:17.0\x2data\x2d1.device
+
+47.561s sys-devices-pci0000:00-0000:00:17.0-ata1-host0-target0:0:0-0:0:0:0-block-sda.device
+
+47.561s dev-sda.device
+
+47.557s sys-devices-platform-serial8250-serial8250:0-serial8250:0.0-tty-ttyS0.device
+
+47.557s dev-ttyS0.device
+
+47.548s dev-disk-by\x2did-ata\x2dST500LT012\x2d1DG142_W3PM3RB1.device
+
+47.548s dev-disk-by\x2ddiskseq-2.device
+
+47.548s dev-sdb.device
+
+47.548s sys-devices-pci0000:00-0000:00:17.0-ata2-host1-target1:0:0-1:0:0:0-block-sdb.device
+
+47.548s dev-disk-by\x2dpath-pci\x2d0000:00:17.0\x2data\x2d2.device
+
+47.548s dev-disk-by\x2did-wwn\x2d0x5000c5008baf2846.device
+
+47.548s dev-disk-by\x2dpath-pci\x2d0000:00:17.0\x2data\x2d2.0.device
+
+47.524s sys-devices-platform-serial8250-serial8250:0-serial8250:0.1-tty-ttyS1.device
+
+47.524s dev-ttyS1.device
+
+47.509s dev-disk-by\x2duuid-53e6bfc6\x2d9605\x2d4b6c\x2db39f\x2dbf66ff2b7c55.device
+
+47.509s dev-disk-by\x2ddesignator-xbootldr.device
+
+47.509s dev-disk-by\x2dpath-pci\x2d0000:00:17.0\x2data\x2d1.0\x2dpart2.device
+
+47.509s sys-devices-pci0000:00-0000:00:17.0-ata1-host0-target0:0:0-0:0:0:0-block-sda-sda2.device
+
+47.509s dev-disk-by\x2dpath-pci\x2d0000:00:17.0\x2data\x2d1.0\x2dpart-by\x2duuid-53e6bfc6\x2d9605\x2d4b6c\x2db39f\x2dbf66ff2b7c55.device
+
+47.509s dev-sda2.device
+
+47.509s dev-disk-by\x2dpath-pci\x2d0000:00:17.0\x2data\x2d1\x2dpart2.device
+
+47.509s dev-disk-by\x2dpath-pci\x2d0000:00:17.0\x2data\x2d1.0\x2dpart-by\x2dpartuuid-de557482\x2df173\x2d43bf\x2da086\x2d7cc2d97f3b58.device
+
+47.509s dev-disk-by\x2dpartuuid-de557482\x2df173\x2d43bf\x2da086\x2d7cc2d97f3b58.device
+
+47.509s dev-disk-by\x2ddiskseq-1\x2dpart2.device
+
+47.509s dev-disk-by\x2did-ata\x2dGeonix_Gold_512GB_YS20221223122601\x2dpart2.device
+
+47.509s dev-disk-by\x2dpath-pci\x2d0000:00:17.0\x2data\x2d1.0\x2dpart-by\x2dpartnum-2.device
+
+47.474s dev-disk-by\x2dpartlabel-Basic\x5cx20data\x5cx20partition.device
+
+47.474s dev-disk-by\x2did-wwn\x2d0x5000c5008baf2846\x2dpart2.device
+
+47.474s dev-disk-by\x2dpath-pci\x2d0000:00:17.0\x2data\x2d2.0\x2dpart-by\x2dpartuuid-d173fdd6\x2d6b15\x2d4337\x2dbf31\x2d0635cc7b31b3.device
+
+47.474s dev-disk-by\x2duuid-4060B71D60B7191C.device
+
+47.474s sys-devices-pci0000:00-0000:00:17.0-ata2-host1-target1:0:0-1:0:0:0-block-sdb-sdb2.device
+
+47.474s dev-disk-by\x2dpath-pci\x2d0000:00:17.0\x2data\x2d2.0\x2dpart-by\x2dpartnum-2.device
+
+47.474s dev-sdb2.device
+
+47.474s dev-disk-by\x2dpath-pci\x2d0000:00:17.0\x2data\x2d2.0\x2dpart-by\x2dpartlabel-Basic\x5cx20data\x5cx20partition.device
+
+47.474s dev-disk-by\x2dpath-pci\x2d0000:00:17.0\x2data\x2d2\x2dpart2.device
+
+47.474s dev-disk-by\x2dpath-pci\x2d0000:00:17.0\x2data\x2d2.0\x2dpart-by\x2duuid-4060B71D60B7191C.device
+
+47.474s dev-disk-by\x2dpath-pci\x2d0000:00:17.0\x2data\x2d2.0\x2dpart2.device
+
+47.474s dev-disk-by\x2ddiskseq-2\x2dpart2.device
+
+47.474s dev-disk-by\x2dpartuuid-d173fdd6\x2d6b15\x2d4337\x2dbf31\x2d0635cc7b31b3.device
+
+47.474s dev-disk-by\x2did-ata\x2dST500LT012\x2d1DG142_W3PM3RB1\x2dpart2.device
+
+47.473s sys-module-configfs.device
+
+47.396s dev-disk-by\x2dpath-pci\x2d0000:00:17.0\x2data\x2d2\x2dpart1.device
+
+47.396s dev-disk-by\x2dpartlabel-Microsoft\x5cx20reserved\x5cx20partition.device
+
+47.396s dev-disk-by\x2ddiskseq-2\x2dpart1.device
+
+47.396s dev-disk-by\x2dpath-pci\x2d0000:00:17.0\x2data\x2d2.0\x2dpart-by\x2dpartuuid-82054cc3\x2dfdb4\x2d4470\x2dbdbd\x2d827d7e2de2d7.device
+
+47.396s dev-disk-by\x2dpath-pci\x2d0000:00:17.0\x2data\x2d2.0\x2dpart1.device
+
+47.396s dev-disk-by\x2dpath-pci\x2d0000:00:17.0\x2data\x2d2.0\x2dpart-by\x2dpartlabel-Microsoft\x5cx20reserved\x5cx20partition.device
+
+47.396s dev-disk-by\x2dpartuuid-82054cc3\x2dfdb4\x2d4470\x2dbdbd\x2d827d7e2de2d7.device
+
+47.396s dev-disk-by\x2dpath-pci\x2d0000:00:17.0\x2data\x2d2.0\x2dpart-by\x2dpartnum-1.device
+
+47.396s sys-devices-pci0000:00-0000:00:17.0-ata2-host1-target1:0:0-1:0:0:0-block-sdb-sdb1.device
+
+47.396s dev-sdb1.device
+
+47.396s dev-disk-by\x2did-ata\x2dST500LT012\x2d1DG142_W3PM3RB1\x2dpart1.device
+
+47.396s dev-disk-by\x2did-wwn\x2d0x5000c5008baf2846\x2dpart1.device
+
+47.268s sys-devices-pci0000:00-0000:00:17.0-ata2-host1-target1:0:0-1:0:0:0-block-sdb-sdb3.device
+
+47.268s dev-disk-by\x2dpath-pci\x2d0000:00:17.0\x2data\x2d2.0\x2dpart-by\x2dpartnum-3.device
+
+47.268s dev-disk-by\x2duuid-6150E9C9740FF6A5.device
+
+47.268s dev-disk-by\x2dpath-pci\x2d0000:00:17.0\x2data\x2d2\x2dpart3.device
+
+47.268s dev-sdb3.device
+
+47.268s dev-disk-by\x2dpath-pci\x2d0000:00:17.0\x2data\x2d2.0\x2dpart-by\x2dpartuuid-7184dc6c\x2deb4e\x2d4416\x2db0f9\x2dd63c667811b0.device
+
+47.268s dev-disk-by\x2dpath-pci\x2d0000:00:17.0\x2data\x2d2.0\x2dpart-by\x2duuid-6150E9C9740FF6A5.device
+
+47.268s dev-disk-by\x2did-ata\x2dST500LT012\x2d1DG142_W3PM3RB1\x2dpart3.device
+
+47.268s dev-disk-by\x2ddiskseq-2\x2dpart3.device
+
+47.268s dev-disk-by\x2dpartuuid-7184dc6c\x2deb4e\x2d4416\x2db0f9\x2dd63c667811b0.device
+
+47.268s dev-disk-by\x2dpath-pci\x2d0000:00:17.0\x2data\x2d2.0\x2dpart3.device
+
+47.268s dev-disk-by\x2did-wwn\x2d0x5000c5008baf2846\x2dpart3.device
+
+47.058s sys-subsystem-net-devices-enp2s0.device
+
+47.058s sys-devices-pci0000:00-0000:00:1c.4-0000:02:00.0-net-enp2s0.device
+
+40.763s sys-devices-pci0000:00-0000:00:02.0-drm-card1-card1\x2deDP\x2d1-intel_backlight.device
+
+   68ms dev-hugepages.mount
+
+   67ms dev-mqueue.mount
+
+   66ms boot-efi.mount
+
+   65ms sys-kernel-debug.mount
+
+   64ms sys-kernel-tracing.mount
+
+   49ms sys-fs-fuse-connections.mount
+
+   36ms boot.mount
+
+   32ms systemd-remount-fs.service
+
+   28ms home.mount
+
+   22ms dracut-pre-mount.service
+
+   20ms tmp.mount
+
+┏[kenkane]
+
+┖[~]
+
+   systemd-analyze critical-chain sysinit.target
+
+The time when unit became active or started is printed after the "@" character.
+
+The time the unit took to start is printed after the "+" character.
+
+
+
+sysinit.target @47.008s
+
+└─cryptsetup.target @47.007s
+
+  └─systemd-ask-password-wall.path @1.818s
